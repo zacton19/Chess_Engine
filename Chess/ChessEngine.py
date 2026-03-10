@@ -22,6 +22,12 @@ class GameState():
         self.whiteToMove = True
         self.moveLog = []
 
+    def makeMove(self, move):
+        self.board[move.startRow][move.startCol] = "--"
+        self.board[move.endRow][move.endCol] = move.pieceMoved
+        self.moveLog.append(move) # log the move
+        self.whiteToMove = not self.whiteToMove # swaps players
+
 
 
 class Move():
@@ -45,7 +51,12 @@ class Move():
         self.pieceMoved = board[self.startRow][self.startCol]
         self.pieceCaptured = board[self.endRow][self.endCol] # could be "--", empty square
 
+    def getChessNotation(self): # Finish to get real chess notation
+        return self.getRankFile(self.startRow, self.startCol) + self.getRankFile(self.endRow, self.endCol)
 
+
+    def getRankFile(self, r, c): # inputs row, column, outputs file and rank
+        return self.colsToFiles[c] + self.rowToRanks[r]
 
 
 
